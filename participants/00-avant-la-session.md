@@ -17,14 +17,30 @@ Tu n'as **pas besoin** de terminal sur ton ordinateur. Tout passe par le navigat
 
 **Ton abonnement Claude n'est pas une clé API.** Si ton app appelle l'IA (approche D), il faut une clé de la console Anthropic (payante à l'usage). Sans clé, l'app de démonstration utilise une IA gratuite de Cloudflare.
 
-## Étape 1 — Installer le pack de skills (10 min)
+## Étape 1 — Installer le pack de skills (5 min)
 
-1. Ouvre la page de téléchargement que Gazzy t'a envoyée. Entre ton email, le code de la formation, coche la case. Télécharge **pack-complet.zip**.
-2. Dans Claude (web ou application) : **Réglages > Capacités**, active **Exécution de code et création de fichiers** (parfois appelé « Créer et modifier des fichiers »). Les skills en ont besoin.
-3. Va dans **Personnaliser > Plugins** (ou claude.ai/plugins) **> Ajouter > Importer un plugin**, choisis `pack-complet.zip`.
-4. Si ton menu affiche encore **Personnaliser > Skills** à la place : importe les zips un par un (un zip par skill), depuis le bouton « + ».
+Le pack est un plugin, rangé dans le dépôt GitHub **drazy22/orchestration**. Tu l'ajoutes par son adresse, pas de fichier à télécharger. Bonus : quand Gazzy corrige un skill, tu reçois la correction.
 
-Les menus de Claude changent souvent. Si un intitulé diffère, cherche « Plugins » ou « Skills » dans les réglages.
+**Dans Claude (web ou application de bureau)**
+1. **Réglages > Capacités** : active **Exécution de code et création de fichiers**. Les skills en ont besoin.
+2. Va sur **claude.ai/customize/plugins** (menu **Personnaliser > Plugins**, ou **Plugins** dans la barre de gauche selon ta version).
+3. **Ajouter > Ajouter une marketplace** (*Add marketplace*), colle : `drazy22/orchestration` et valide.
+4. Dans la liste qui apparaît, ouvre **Formation — De l'idée à l'app en ligne** et clique **Ajouter**.
+
+Le plugin est enregistré sur ton compte : il est aussi disponible dans Cowork et dans Claude Code, sans le réinstaller.
+
+**Dans Claude Code (terminal ou claude.ai/code), si tu préfères** : tape dans la session
+
+```
+/plugin marketplace add drazy22/orchestration
+/plugin install formation-orchestrateur@growthist-formation
+```
+
+puis `/reload-plugins`. Pas de clé SSH GitHub sur ta machine et l'installation échoue ? Relance Claude Code avec `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
+
+**Plan B (si l'ajout par adresse est refusé)** : télécharge **pack-complet.zip** sur la page que Gazzy t'a envoyée, puis **Personnaliser > Plugins > Ajouter > Importer un plugin**. N'installe pas les deux : tu aurais chaque skill en double.
+
+Les menus de Claude changent souvent. Si un intitulé diffère, cherche « Plugins » ou « Marketplace » dans les réglages.
 
 ## Étape 2 — Préparer Claude Code dans le cloud (20 min)
 
@@ -39,7 +55,7 @@ C'est l'étape qui fait perdre le plus de temps le jour J. Fais-la maintenant.
 
 ## Étape 3 — Vérifier (5 min)
 
-Dans Claude (chat), colle le prompt **P-0** de `prompts-a-copier.md`. La réponse doit lister les **16 skills** du pack. Il en manque : réimporte le zip.
+Dans Claude (chat), colle le prompt **P-0** de `prompts-a-copier.md`. La réponse doit lister les **16 skills** du pack. Il en manque : dans **Personnaliser > Plugins > Ajouter > Gérer les marketplaces**, clique **Rechercher des mises à jour** sur `growthist-formation`, puis réessaie.
 
 Dans Claude Code (claude.ai/code, sur ton dépôt), tape :
 

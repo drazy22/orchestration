@@ -7,12 +7,14 @@ Règle : **colle ton carnet au-dessus de chaque prompt** (sauf P-0). Remplace ce
 ## Prompts de méthode (mode Discuter)
 
 ### P-0 — Vérifier l'installation
+Le pack s'installe par son adresse GitHub, pas par un zip : **Personnaliser > Plugins > Ajouter > Ajouter une marketplace**, colle `drazy22/orchestration`, puis ajoute **Formation — De l'idée à l'app en ligne**. Dans Claude Code : `/plugin marketplace add drazy22/orchestration` puis `/plugin install formation-orchestrateur@growthist-formation`. Détails dans `00-avant-la-session.md`, étape 1.
+
 ```
 Liste les skills installés dans cet environnement qui font partie du pack de la formation :
 orchestrateur-produit, carnet-de-bord, choix-approche, carte-douleur, chasse-preuves, verdict-go-nogo,
 avocat-du-diable, copie-app, dossier-de-build, build-cloudflare, base-de-donnees, acces-securite,
 tests-qa, deploiement-lien, plan-terrain-14j, page-test-audience.
-Pour chacun : nom, une ligne sur son rôle, installé oui/non. Ne modifie rien.
+Pour chacun : nom, une ligne sur son rôle, installé oui/non. Dans Claude Code, ils peuvent apparaître préfixés « formation-orchestrateur: », c'est normal. Ne modifie rien.
 ```
 
 ### P-1 — Choisir mon approche

@@ -12,7 +12,7 @@ Coche au fur et à mesure. Note les temps réels dans `tests/repetition-generale
 - [ ] `bash distribution/build-pack.sh` → 16 zips + `pack-complet.zip`
 - [ ] Déployer la page de téléchargement (README, section « Distribution »), Turnstile réglé, code de la formation choisi
 - [ ] Ouvrir la page en navigation privée : bon code accepté, mauvais code refusé, case de consentement obligatoire, ligne visible dans D1
-- [ ] Installer le pack **depuis cette page**, avec un compte Claude neuf, comme un participant (plugin `pack-complet.zip`)
+- [ ] Installer le pack **par l'adresse GitHub**, avec un compte Claude neuf, comme un participant : Personnaliser > Plugins > Ajouter > Ajouter une marketplace > `drazy22/orchestration`. Vérifier que le dépôt est **public**. Plan B : `pack-complet.zip` depuis la page de téléchargement
 - [ ] P-0 liste 16 skills
 
 ## Les 4 exemples de bout en bout

@@ -1,0 +1,10 @@
+{
+  "name": "formation-orchestrateur",
+  "displayName": "Formation — De l'idée à l'app en ligne",
+  "description": "Pack de skills de la formation Growthist (Module 4) : carnet de bord, choix de l'approche, douleur et preuves, verdict GO/NO GO calculé, build Cloudflare, accès, QA et déploiement, piloté par l'orchestrateur-produit.",
+  "author": { "name": "Ghazi Mejaat — Growthist" },
+  "homepage": "https://github.com/drazy22/orchestration",
+  "repository": "https://github.com/drazy22/orchestration",
+  "license": "UNLICENSED",
+  "keywords": ["formation", "orchestrateur", "skills", "cloudflare"]
+}
