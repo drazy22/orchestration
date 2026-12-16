@@ -7,7 +7,8 @@ Template de l'approche **D** · mode d'accès par défaut : **code d'accès (bê
 - Local : `cp .dev.vars.example .dev.vars` (remplir), `npm run db:local`, puis `npx wrangler dev`
 - Santé : `curl -s localhost:8787/health`
 - Base en ligne : `npx wrangler d1 create <nom>` (copier l'id dans wrangler.jsonc), puis `npm run db:remote`
-- Déployer : `npx wrangler deploy`
+- Déployer : `npx wrangler deploy` (depuis un environnement cloud avec network secret : `npx wrangler deploy -c wrangler.sans-assets.jsonc`, cf. tests/repetition-generale.md incident 6)
+- En ligne : https://avis-prets.growthist.workers.dev
 
 ## Secrets attendus
 - `CODE_ACCES_HASH`

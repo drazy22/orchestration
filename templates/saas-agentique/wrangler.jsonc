@@ -24,7 +24,8 @@
     "APPROCHE": "D",
     "MODE_ACCES": "code",
     "QUOTA_IA_JOUR": "20",
-    "MODELE_IA": "claude-sonnet-5-5"
+    "MODELE_IA": "claude-sonnet-5-5",
+    "MODELE_SECOURS": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   },
   "observability": {
     "enabled": true

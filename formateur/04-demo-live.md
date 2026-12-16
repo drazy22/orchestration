@@ -49,7 +49,11 @@ Utilise le skill orchestrateur-produit sur ce carnet. Intention : tester la bêt
 
 **Correction en direct (bloc 4)** : prompt P-7 avec « le bouton Copier ne marche pas sur iPhone » ou « je veux 15 propositions par jour au lieu de 20 ». Il corrige une chose, reteste, met à jour le rapport.
 
-**Plan B** : lien déployé la veille : `[à remplir ce soir]`. Code de démo : à garder hors du projet (message privé à toi-même).
+**Plan B** : https://avis-prets.growthist.workers.dev (déployé le 16/12/2026, vérifié : `/health` ok, sans code → page de code, mauvais code → 401, bon code → app, génération réelle Workers AI puis Valider). Code de démo : donné à Gazzy en privé, jamais dans le projet. Santé : https://avis-prets.growthist.workers.dev/health
+
+> IA du plan B : **Workers AI** (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`), pas Claude, car aucune clé API Anthropic n'est posée. Le dire si on te le demande. Pour passer sur Claude : `npx wrangler secret put ANTHROPIC_API_KEY -c wrangler.sans-assets.jsonc`.
+>
+> Attention : 5 mauvais codes depuis la même IP bloquent 15 min (429). En salle, tout le monde partage l'IP du Wi-Fi : ne pas faire essayer le code à la salle.
 
 **Pannes probables et parade**
 | Panne | Parade |
@@ -58,6 +62,8 @@ Utilise le skill orchestrateur-produit sur ce carnet. Intention : tester la bêt
 | « clé IA vide » | pas de clé API Anthropic : l'app bascule sur Workers AI si le binding `AI` est là ; sinon plan B |
 | Quota Claude atteint | « Il a sauvegardé. Je relance avec : reprends. » Puis plan B |
 | Build > 6 min | plan B, et laisse tourner en fond |
+| `wrangler deploy` → `401 Unauthorized` sur `/workers/assets/upload` | environnement cloud avec network secret : le proxy remplace le jeton d'envoi des assets. Déployer la variante sans assets : `npx wrangler deploy -c wrangler.sans-assets.jsonc` (page embarquée dans le Worker) |
+| « model … was deprecated » (5028) | le modèle Workers AI a été retiré : changer `MODELE_SECOURS` dans wrangler.jsonc (liste : catalogue Workers AI) |
 
 ---
 
