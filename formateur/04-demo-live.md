@@ -24,7 +24,7 @@ Arrête-toi à chaque point de contrôle et attends ma réponse.
 2. Le lien ouvert en navigation privée avec une adresse **non autorisée** → refus Cloudflare Access.
 3. Le même lien avec une adresse autorisée → l'app.
 
-**Plan B** : lien déployé la veille : `[à remplir ce soir]`.
+**Plan B** : https://conges-8.growthist.workers.dev (template B déployé le 16/12, base ok). **Cloudflare Access n'est PAS encore réglé** : aujourd'hui le lien renvoie 403 à tout le monde (le Worker refuse sans jeton, c'est voulu). Pour la vraie démo : Zero Trust > Access > application self-hosted sur `conges-8.growthist.workers.dev`, puis remplir `ACCESS_EQUIPE` et `ACCESS_AUD` et redéployer.
 **Si Access n'est pas encore réglé** : montre `curl -s -o /dev/null -w '%{http_code}' <lien>/api/moi` → **403** (le Worker refuse sans jeton).
 
 ---
@@ -64,6 +64,11 @@ Utilise le skill orchestrateur-produit sur ce carnet. Intention : tester la bêt
 | Build > 6 min | plan B, et laisse tourner en fond |
 | `wrangler deploy` → `401 Unauthorized` sur `/workers/assets/upload` | environnement cloud avec network secret : le proxy remplace le jeton d'envoi des assets. Déployer la variante sans assets : `npx wrangler deploy -c wrangler.sans-assets.jsonc` (page embarquée dans le Worker) |
 | « model … was deprecated » (5028) | le modèle Workers AI a été retiré : changer `MODELE_SECOURS` dans wrangler.jsonc (liste : catalogue Workers AI) |
+
+---
+
+## Lien public de secours (exemple C, « Rappel RDV »)
+https://rappel-rdv.growthist.workers.dev : squelette public + tâche planifiée à 7 h UTC. `/health` ok. Sert à montrer une app publique en ligne et `dernier_passage_planifie` (rempli après le premier passage de 7 h UTC).
 
 ---
 

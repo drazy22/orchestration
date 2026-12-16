@@ -27,13 +27,15 @@ Dernière mise à jour : 16/12/2026, nuit (Claude). À compléter par Gazzy ce s
 | 19 | Avis prêts déployé en ligne | https://avis-prets.growthist.workers.dev (16/12, 08 h UTC) | vu | D1 `avis-prets` + KV créés, migration 0001 ✅, `wrangler deploy` depuis l'environnement cloud via network secret |
 | 20 | Avis prêts `/health` en ligne | navigateur | vu | `ok: true`, base ok, kv ok, CODE_ACCES_HASH et COOKIE_SECRET « rempli », ia « workers-ai (secours) » |
 | 21 | Avis prêts : sans code / mauvais code / bon code | navigateur (fetch) | vu | API sans cookie → 401 « code d'accès requis » ; page → redirection ; mauvais code → 401 « Code incorrect. » ; bon code → 303 + cookie |
+| 23 | Template B « conges-8 » en ligne | https://conges-8.growthist.workers.dev | vu | base ok ; sans Access : `/api/moi` → 403 « Accès réservé », accueil 403 ; `/health` ok:false car Access pas réglé (attendu) |
+| 24 | Template C « rappel-rdv » en ligne | https://rappel-rdv.growthist.workers.dev | vu | `/health` ok:true, base ok, accueil public affiché, page inconnue 404 ; tâche planifiée pas encore passée |
 | 22 | Avis prêts : génération IA réelle | navigateur | vu | avis « pizza froide, 40 min » → réponse en français, statut `a_valider`, quota 17 restants ; Valider → `valide` |
 
 ## 2. Ce qui n'a PAS été testé (et pourquoi)
 
 | Test | Statut | Cause | Qui, quand |
 |---|---|---|---|
-| Déploiement en ligne des exemples A, B, C | **non fait** | D (Avis prêts) est en ligne ; A/B/C après | Claude, même jour |
+| Déploiement en ligne de l'exemple A | non fait | B et C en ligne (tests 23-24) ; A est l'exemple « À RETRAVAILLER », pas utile en ligne | — |
 | Page de téléchargement en ligne + Turnstile réel | non fait | même cause ; Turnstile non testable en local (désactivé en dev uniquement) | idem |
 | Cloudflare Access réel (email non autorisé refusé) | non fait | demande une application Zero Trust sur le compte | Gazzy ce soir |
 | Appel IA réel avec **Claude** | non fait | pas de clé API Anthropic ; Workers AI réel, lui, est vu (test 22) | Gazzy si clé API |
