@@ -30,9 +30,13 @@ python3 skills/verdict-go-nogo/scripts/score.py tests/exemples/D-saas-agentique.
 ```
 
 ## Installer le pack
-- **Claude (web, desktop)** : `dist/pack-complet.zip` en un seul envoi, via Personnaliser > Plugins > Ajouter > Importer un plugin. Exécution de code activée dans Réglages > Capacités. Si ton interface montre encore Personnaliser > Skills : un zip par skill (`dist/skills/`).
-- **Claude Code (cloud)** : les skills chargés dans tes réglages Claude se synchronisent dans Claude Code (même compte). Plus sûr pour une session cloud : copier `dist/starter/.claude/skills/` dans le dépôt du participant (les skills de projet sont lus au démarrage).
-- Format vérifié dans la doc Claude le 16/12/2026 : le zip doit contenir le **dossier** du skill (`mon-skill/SKILL.md`), et le nom du dossier doit être égal au champ `name`.
+Ce dépôt est une **marketplace de plugins** (`.claude-plugin/marketplace.json`, nom `growthist-formation`). Le plugin `formation-orchestrateur` est le dépôt lui-même (`source: "./"`, manifeste `.claude-plugin/plugin.json`) et charge les 16 dossiers de `skills/`.
+- **Claude (web, desktop)** : Personnaliser > Plugins > Ajouter > Ajouter une marketplace > `drazy22/orchestration`, puis ajouter « Formation — De l'idée à l'app en ligne ». Exécution de code activée dans Réglages > Capacités. Le plugin suit le compte : Cowork et Claude Code l'ont aussi.
+- **Claude Code** : `/plugin marketplace add drazy22/orchestration` puis `/plugin install formation-orchestrateur@growthist-formation` (en une ligne depuis v2.1.275 : `/plugin install formation-orchestrateur --marketplace drazy22/orchestration`).
+- **Le dépôt doit rester public** pour que les participants puissent l'ajouter. En privé, seuls ceux qui ont accès au dépôt sur GitHub peuvent l'ajouter.
+- **Pas de `version`** dans `plugin.json` exprès : les participants suivent les commits de `main`. Ne pas en ajouter, sinon une correction poussée sans changer la version n'arrive chez personne.
+- **Plan B** : `dist/pack-complet.zip` (`build-pack.sh`), via Personnaliser > Plugins > Ajouter > Importer un plugin. Ne pas installer les deux.
+- Vérifier après une modification : `claude plugin validate .`
 
 ## Déployer un template
 ```bash

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "growthist-formation",
+  "description": "Formation Growthist, Module 4 « De l'idée à l'app en ligne » : le pack de 16 skills piloté par l'orchestrateur-produit.",
+  "owner": {
+    "name": "Ghazi Mejaat (Growthist)",
+    "url": "https://github.com/drazy22"
+  },
+  "plugins": [
+    {
+      "name": "formation-orchestrateur",
+      "source": "./",
+      "description": "16 skills : carnet de bord, choix de l'approche, douleur et preuves, verdict GO/NO GO calculé, build Cloudflare, accès, QA et déploiement, enchaînés par l'orchestrateur-produit.",
+      "category": "formation",
+      "tags": ["formation", "orchestrateur", "cloudflare", "produit"]
+    }
+  ]
+}

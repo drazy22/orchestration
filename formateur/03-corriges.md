@@ -5,7 +5,7 @@ Réservé au formateur. Donne chaque corrigé après l'exercice.
 ---
 
 ## Ex. 0 · Corrigé
-P-0 liste les 16 skills « installé : oui ». Il en manque : réimporter `pack-complet.zip` (ou le zip du skill manquant). `wrangler whoami` répond « non » : le network secret Cloudflare manque ou vise un autre hôte que `api.cloudflare.com` ; ou `CLOUDFLARE_ACCOUNT_ID` n'est pas renseigné.
+P-0 liste les 16 skills « installé : oui ». Il en manque : Personnaliser > Plugins > Ajouter > Gérer les marketplaces > « Rechercher des mises à jour » sur `growthist-formation` ; en dernier recours, plan B `pack-complet.zip` (pas les deux à la fois). `wrangler whoami` répond « non » : le network secret Cloudflare manque ou vise un autre hôte que `api.cloudflare.com` ; ou `CLOUDFLARE_ACCOUNT_ID` n'est pas renseigné.
 
 **Erreurs fréquentes** : exécution de code non activée (les skills ne chargent pas leurs scripts) ; token collé dans le chat (lui faire révoquer et recréer).
 
