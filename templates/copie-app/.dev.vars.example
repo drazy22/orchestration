@@ -1,0 +1,2 @@
+# Copier en .dev.vars (ignoré par Git) et remplir. Aucun secret requis au départ.
+ENVIRONNEMENT=dev

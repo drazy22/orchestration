@@ -1,0 +1,34 @@
+// Configuration Wrangler. Remplace les id « A-REMPLACER » après :
+//   npx wrangler d1 create saas-automatise
+// Aucun secret ici : npx wrangler secret put NOM
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "saas-automatise",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "saas-automatise",
+      "database_id": "A-REMPLACER-apres-wrangler-d1-create",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APPROCHE": "C",
+    "MODE_ACCES": "public"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    "crons": [
+      "0 7 * * *"
+    ]
+  }
+}

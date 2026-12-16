@@ -1,0 +1,10 @@
+# Copier en .dev.vars (ignoré par Git). Local seulement.
+ENVIRONNEMENT=dev
+# Empreinte du code : printf '%s' 'CODE_FORMATION' | sha256sum
+CODE_FORMATION_HASH=
+# openssl rand -hex 32
+LIEN_SECRET=
+TURNSTILE_SECRET=
+# Local seulement, pour tester sans le widget Turnstile. Jamais en production.
+TURNSTILE_DESACTIVE_EN_DEV=oui
+RESEND_API_KEY=

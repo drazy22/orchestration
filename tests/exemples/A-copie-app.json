@@ -1,0 +1,44 @@
+{
+  "approche": "A",
+  "terrain_reussi": false,
+  "criteres": {
+    "douleur": {
+      "note": 6,
+      "preuves": [
+        {
+          "niveau": "B",
+          "lien": "https://exemple.test/avis-forum-independants-abonnements",
+          "date": "2026-11-18",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "capacite_payer": {
+      "note": 8,
+      "preuves": [
+        {
+          "niveau": "A",
+          "lien": "https://exemple.test/page-revenus-publics-app-us",
+          "date": "2026-11-20",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "acces_utilisateurs": {
+      "note": 7,
+      "preuves": []
+    },
+    "differenciation": {
+      "note": 4
+    },
+    "faisabilite_30j": {
+      "note": 8
+    },
+    "recurrence": {
+      "note": 7
+    },
+    "lien_porteur": {
+      "note": 5
+    }
+  }
+}

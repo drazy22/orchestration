@@ -1,0 +1,51 @@
+{
+  "approche": "C",
+  "terrain_reussi": false,
+  "criteres": {
+    "douleur": {
+      "note": 8,
+      "preuves": [
+        {
+          "niveau": "B",
+          "lien": "https://exemple.test/groupe-coiffeurs/fil-lapins-rdv",
+          "date": "2026-11-12",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "capacite_payer": {
+      "note": 7,
+      "preuves": [
+        {
+          "niveau": "A",
+          "lien": "https://exemple.test/tarifs-logiciel-rdv-concurrent",
+          "date": "2026-11-25",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "acces_utilisateurs": {
+      "note": 7,
+      "preuves": [
+        {
+          "niveau": "B",
+          "lien": "https://exemple.test/notes/entretiens-3-salons",
+          "date": "2026-11-28",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "differenciation": {
+      "note": 7
+    },
+    "faisabilite_30j": {
+      "note": 8
+    },
+    "recurrence": {
+      "note": 9
+    },
+    "lien_porteur": {
+      "note": 7
+    }
+  }
+}

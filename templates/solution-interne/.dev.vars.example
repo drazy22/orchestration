@@ -1,0 +1,4 @@
+# Copier en .dev.vars (ignoré par Git).
+# En local seulement : on simule l'utilisateur connecté. JAMAIS en production.
+ENVIRONNEMENT=dev
+ACCESS_DEV_EMAIL=gerant@exemple.test

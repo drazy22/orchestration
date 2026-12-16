@@ -1,0 +1,48 @@
+{
+  "approche": "B",
+  "terrain_reussi": false,
+  "criteres": {
+    "douleur": {
+      "note": 7,
+      "preuves": [
+        {
+          "niveau": "B",
+          "lien": "https://exemple.test/notes/entretien-gerant-conges",
+          "date": "2026-12-02",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "capacite_payer": {
+      "note": 8,
+      "preuves": [
+        {
+          "niveau": "B",
+          "lien": "https://exemple.test/notes/releve-temps-conges-novembre",
+          "date": "2026-12-02",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "acces_utilisateurs": {
+      "note": 10,
+      "preuves": [
+        {
+          "niveau": "B",
+          "lien": "https://exemple.test/notes/liste-salaries",
+          "date": "2026-12-02",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "faisabilite_30j": {
+      "note": 9
+    },
+    "recurrence": {
+      "note": 9
+    },
+    "lien_porteur": {
+      "note": 9
+    }
+  }
+}

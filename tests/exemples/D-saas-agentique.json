@@ -1,0 +1,54 @@
+{
+  "approche": "D",
+  "terrain_reussi": false,
+  "criteres": {
+    "douleur": {
+      "note": 8,
+      "preuves": [
+        {
+          "niveau": "B",
+          "lien": "https://exemple.test/notes/entretien-restaurateur-avis",
+          "date": "2026-11-30",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "capacite_payer": {
+      "note": 7,
+      "preuves": [
+        {
+          "niveau": "A",
+          "lien": "https://exemple.test/tarifs-outil-gestion-avis",
+          "date": "2026-11-22",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "acces_utilisateurs": {
+      "note": 8,
+      "preuves": [
+        {
+          "niveau": "B",
+          "lien": "https://exemple.test/notes/reseau-restaurateurs-quartier",
+          "date": "2026-12-01",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "differenciation": {
+      "note": 7
+    },
+    "ia_au_centre": {
+      "note": 9
+    },
+    "faisabilite_30j": {
+      "note": 7
+    },
+    "recurrence": {
+      "note": 8
+    },
+    "lien_porteur": {
+      "note": 6
+    }
+  }
+}

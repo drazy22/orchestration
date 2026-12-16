@@ -1,0 +1,51 @@
+{
+  "approche": "C",
+  "terrain_reussi": false,
+  "criteres": {
+    "douleur": {
+      "note": 7,
+      "preuves": [
+        {
+          "niveau": "B",
+          "lien": "https://exemple.test/notes/3-assistantes-de-direction",
+          "date": "2026-12-05",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "capacite_payer": {
+      "note": 8,
+      "preuves": [
+        {
+          "niveau": "D",
+          "lien": "",
+          "date": "",
+          "note": "intuition du traiteur"
+        }
+      ]
+    },
+    "acces_utilisateurs": {
+      "note": 8,
+      "preuves": [
+        {
+          "niveau": "B",
+          "lien": "https://exemple.test/notes/clients-actuels-traiteur",
+          "date": "2026-12-05",
+          "note": "exemple fictif de la formation"
+        }
+      ]
+    },
+    "differenciation": {
+      "note": 5
+    },
+    "faisabilite_30j": {
+      "note": 8
+    },
+    "recurrence": {
+      "note": 7
+    },
+    "lien_porteur": {
+      "note": 9
+    }
+  }
+}

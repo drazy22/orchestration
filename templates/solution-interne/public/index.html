@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solution interne — prêt</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#1a1a1a;line-height:1.5}
+.etiquette{display:inline-block;background:#e8f5e9;color:#1b5e20;padding:.2rem .6rem;border-radius:1rem;font-size:.9rem}
+code{background:#f3f3f3;padding:.1rem .3rem;border-radius:.2rem}
+</style>
+</head>
+<body>
+<span class="etiquette">Prêt</span>
+<h1>Solution interne — prêt</h1>
+<p>Accès réservé par email (Cloudflare Access). Si tu vois cette page, ton email est autorisé.</p>
+<p>État technique : <a href="/health"><code>/health</code></a></p>
+<p>Connecté en tant que : <strong id="moi">…</strong></p>
+<script>fetch("/api/moi").then(r=>r.json()).then(d=>{document.getElementById("moi").textContent=d.email||"inconnu"})</script>
+</body>
+</html>

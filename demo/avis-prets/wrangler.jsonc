@@ -1,0 +1,41 @@
+// Configuration Wrangler. Remplace les id « A-REMPLACER » après :
+//   npx wrangler d1 create saas-agentique
+//   npx wrangler kv namespace create KV
+// Aucun secret ici : npx wrangler secret put NOM
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "avis-prets",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "avis-prets",
+      "database_id": "A-REMPLACER-apres-wrangler-d1-create",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APPROCHE": "D",
+    "MODE_ACCES": "code",
+    "QUOTA_IA_JOUR": "20",
+    "MODELE_IA": "claude-sonnet-5-5"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "A-REMPLACER-apres-wrangler-kv-namespace-create"
+    }
+  ]
+}

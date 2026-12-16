@@ -1,0 +1,22 @@
+// Page de téléchargement du pack. Remplace les id « A-REMPLACER » après :
+//   npx wrangler d1 create pack-formation
+//   npx wrangler kv namespace create KV
+//   npx wrangler r2 bucket create pack-formation
+// Secrets (jamais ici) : CODE_FORMATION_HASH, LIEN_SECRET, TURNSTILE_SECRET, RESEND_API_KEY
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "pack-formation",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "pack-formation", "database_id": "A-REMPLACER", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "A-REMPLACER" }],
+  "r2_buckets": [{ "binding": "PACK", "bucket_name": "pack-formation" }],
+  "vars": {
+    "FORMATION": "module-4",
+    "RESPONSABLE": "Ghazi Mejaat (Growthist)",
+    "EMAIL_FORMATEUR": "EMAIL_FORMATEUR",
+    "EMAIL_EXPEDITEUR": "",
+    "TURNSTILE_SITEKEY": ""
+  },
+  "observability": { "enabled": true }
+}

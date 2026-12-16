@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avis prêts — bêta</title>
+<style>
+:root{--accent:#1b5e20}
+body{font-family:system-ui,-apple-system,sans-serif;max-width:42rem;margin:0 auto;padding:1rem;color:#1a1a1a;line-height:1.5}
+h1{font-size:1.5rem;margin-bottom:.2rem}.sous{color:#555;margin-top:0}
+.etiquette{display:inline-block;background:#fff3e0;color:#8a4b00;padding:.15rem .6rem;border-radius:1rem;font-size:.85rem}
+textarea{width:100%;box-sizing:border-box;font-size:1rem;padding:.6rem;min-height:7rem}
+button{font-size:1rem;padding:.75rem 1.1rem;border:0;border-radius:.4rem;background:var(--accent);color:#fff;min-height:44px}
+button.secondaire{background:#e0e0e0;color:#1a1a1a}
+.carte{border:1px solid #ddd;border-radius:.5rem;padding:.8rem;margin:.8rem 0}
+.avis{color:#555;font-style:italic}.statut{font-size:.85rem;font-weight:600}
+.valide{color:var(--accent)}.a_valider{color:#8a4b00}
+#msg{min-height:1.5rem}.err{color:#b00020}
+</style>
+</head>
+<body>
+<span class="etiquette">Bêta privée</span>
+<h1>Avis prêts</h1>
+<p class="sous">Colle un avis client. L'agent propose une réponse. <strong>Tu valides</strong> avant toute publication.</p>
+
+<label for="avis">Avis client</label>
+<textarea id="avis" maxlength="3000" placeholder="Ex. : Plats délicieux mais 40 minutes d'attente pour le dessert…"></textarea>
+<p><button id="proposer">Proposer une réponse</button></p>
+<p id="msg"></p>
+
+<h2>Mes réponses</h2>
+<div id="liste"><p class="sous">Aucune réponse pour l'instant.</p></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+
+async function charger() {
+  const r = await fetch("/api/brouillons");
+  if (r.status === 401) { location.href = "/acces"; return; }
+  const { brouillons } = await r.json();
+  if (!brouillons.length) return;
+  $("#liste").innerHTML = brouillons.map((b) => `
+    <div class="carte">
+      <p class="avis">« ${echapper(b.avis)} »</p>
+      <p>${echapper(b.reponse)}</p>
+      <p class="statut ${b.statut}">${b.statut === "valide" ? "Validée" : "À valider"}</p>
+      ${b.statut === "valide" ? "" : `<button data-id="${b.id}" class="valider">Valider cette réponse</button>
+      <button class="secondaire copier" data-texte="${echapper(b.reponse)}">Copier</button>`}
+    </div>`).join("");
+}
+
+$("#proposer").addEventListener("click", async () => {
+  const avis = $("#avis").value.trim();
+  if (!avis) { $("#msg").innerHTML = '<span class="err">Colle un avis d\'abord.</span>'; return; }
+  $("#proposer").disabled = true; $("#msg").textContent = "L'agent rédige…";
+  const r = await fetch("/api/brouillon", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ avis }) });
+  const d = await r.json();
+  $("#proposer").disabled = false;
+  if (!r.ok) { $("#msg").innerHTML = `<span class="err">${echapper(d.erreur || "Erreur")}</span>`; return; }
+  $("#msg").textContent = `Réponse prête. Il te reste ${d.quota_restant} propositions aujourd'hui.`;
+  $("#avis").value = "";
+  charger();
+});
+
+document.addEventListener("click", async (e) => {
+  if (e.target.matches(".valider")) {
+    await fetch(`/api/brouillons/${e.target.dataset.id}/valider`, { method: "POST" });
+    charger();
+  }
+  if (e.target.matches(".copier")) {
+    await navigator.clipboard.writeText(e.target.dataset.texte);
+    e.target.textContent = "Copié";
+  }
+});
+charger();
+</script>
+</body>
+</html>

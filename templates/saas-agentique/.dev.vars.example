@@ -1,0 +1,7 @@
+# Copier en .dev.vars (ignoré par Git) et remplir.
+ENVIRONNEMENT=dev
+# Empreinte du code : printf '%s' 'TON-CODE' | sha256sum
+CODE_ACCES_HASH=
+# Chaîne aléatoire : openssl rand -hex 32
+COOKIE_SECRET=
+ANTHROPIC_API_KEY=

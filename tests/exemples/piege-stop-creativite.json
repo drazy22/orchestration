@@ -1,0 +1,30 @@
+{
+  "approche": "D",
+  "terrain_reussi": false,
+  "criteres": {
+    "douleur": {
+      "note": 3
+    },
+    "capacite_payer": {
+      "note": 6
+    },
+    "acces_utilisateurs": {
+      "note": 6
+    },
+    "differenciation": {
+      "note": 5
+    },
+    "ia_au_centre": {
+      "note": 9
+    },
+    "faisabilite_30j": {
+      "note": 8
+    },
+    "recurrence": {
+      "note": 4
+    },
+    "lien_porteur": {
+      "note": 7
+    }
+  }
+}

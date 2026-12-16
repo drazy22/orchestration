@@ -1,0 +1,32 @@
+// Configuration Wrangler. Remplace les id « A-REMPLACER » après :
+//   npx wrangler d1 create solution-interne
+// Aucun secret ici : npx wrangler secret put NOM
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "solution-interne",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "solution-interne",
+      "database_id": "A-REMPLACER-apres-wrangler-d1-create",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APPROCHE": "B",
+    "MODE_ACCES": "prive-email",
+    "ACCESS_EQUIPE": "",
+    "ACCESS_AUD": "",
+    "GERANT_EMAILS": ""
+  },
+  "observability": {
+    "enabled": true
+  }
+}
