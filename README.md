@@ -37,6 +37,7 @@ Ce dépôt est une **marketplace de plugins** (`.claude-plugin/marketplace.json`
 - **Pas de `version`** dans `plugin.json` exprès : les participants suivent les commits de `main`. Ne pas en ajouter, sinon une correction poussée sans changer la version n'arrive chez personne.
 - **Plan B** : `dist/pack-complet.zip` (`build-pack.sh`), via Personnaliser > Plugins > Ajouter > Importer un plugin. Ne pas installer les deux.
 - Vérifier après une modification : `claude plugin validate .`
+- Mise à jour côté participant : Claude Code `claude plugin marketplace update growthist-formation && claude plugin update formation-orchestrateur@growthist-formation` ; claude.ai : Gérer les marketplaces > Rechercher des mises à jour.
 
 ## Déployer un template
 ```bash

@@ -96,9 +96,21 @@ Reprends. Lis etat.json et mon carnet, dis-moi la dernière étape validée, pui
 
 ### P-7 — Corriger après test
 ```
-J'ai testé le lien. Voici ce qui ne va pas : [liste].
-Corrige un point à la fois, reteste toi-même chaque correction, puis mets à jour RAPPORT-QA.md.
-Ne touche pas à ce qui marche déjà.
+J'ai testé. Voici ce qui ne va pas : [liste].
+Utilise tests-qa. Pour chaque point, un à la fois : reproduis-le, donne au plus 3 hypothèses avec leurs preuves,
+montre-moi le diff exact que tu proposes et attends mon OK avant de modifier quoi que ce soit.
+Après correction : reteste toi-même, puis mets à jour RAPPORT-QA.md. Ne touche pas à ce qui marche déjà.
+```
+
+### P-7b — Bug rare sur une app qui existe déjà (web ou app de bureau)
+```
+Utilise tests-qa sur mon app [nom], type [web / app de bureau Mac / Windows / mobile].
+Bug : [ce qui se passe], environ [N] fois sur [M] lancements.
+1. Donne-moi la taille d'échantillon nécessaire (boucle_lancements.py --taille).
+2. Écris la commande qui lance l'app et celle qui détecte le bug, puis lance la boucle. Donne le taux et son intervalle.
+3. Pas reproduit : dis-le et arrête-toi. Reproduit : au plus 3 hypothèses, chacune avec sa preuve et le test qui la confirme ou l'élimine.
+4. Montre-moi le diff exact et attends mon OK. Aucune modification avant.
+5. Après mon OK : corrige, relance la même boucle avec le nombre d'essais donné à l'étape 1, mets RAPPORT-QA.md à jour.
 ```
 
 ### P-8 — Changer le mode d'accès

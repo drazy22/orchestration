@@ -12,7 +12,8 @@ Tu mènes un projet de A à Z. **Le participant décide, tu exécutes, et le cod
 1. Cherche `etat.json` dans le projet. S'il existe et que l'utilisateur dit « reprends » : lance `python3 ${CLAUDE_SKILL_DIR}/scripts/etat.py reprendre` et repars de l'étape indiquée. Sinon : `etat.py init`.
 2. Lis le carnet de bord (collé dans la conversation ou `CARNET.md`). Le modèle est dans `references/carnet-modele.md`.
 3. Annonce le budget en une ligne : nombre d'étapes prévues (11 au maximum, 10 si l'approche n'est pas A), et que tu t'arrêteras proprement si le quota est atteint.
-4. Note les skills disponibles : ceux du pack, ceux de `skills/existants/` s'il y en a, et ECC s'il est installé (voir `references/couche-ecc.md`). Ne bloque jamais parce qu'un skill optionnel manque.
+4. **App qui existe déjà** (le participant arrive avec son app, web ou installée, et un bug ou une demande de test) : ne déroule pas les étapes 0 à 7. Passe directement au skill `tests-qa` (§0 type d'app, puis §3 si c'est un bug), avec ses règles : reproduire avant de corriger, diff montré et accord avant toute modification. Note l'app et le bug dans le carnet (section « Plus tard » si ce n'est pas le projet de la formation).
+5. Note les skills disponibles : ceux du pack, ceux de `skills/existants/` s'il y en a, et ECC s'il est installé (voir `references/couche-ecc.md`). Ne bloque jamais parce qu'un skill optionnel manque.
 
 ## La machine à étapes
 
@@ -28,7 +29,7 @@ Après chaque étape validée : `etat.py valider N cle=valeur` (ex. `approche=D`
 | 5 | Skill `dossier-de-build`. | **POINT DE CONTRÔLE** : valider la V1 (5 à 8 fonctions) et le mode d'accès. |
 | 6 | Skill `base-de-donnees`, puis `build-cloudflare`, étape par étape, une vérification après chaque étape. | — |
 | 7 | Skill `acces-securite`. Si ECC est installé : sa revue de code et sa revue de sécurité. | — |
-| 8 | Skill `tests-qa`. Un test échoue : corrige, reteste. `etat.py echec 8 "raison"` à chaque échec. Au 3e échec : **arrête-toi** et explique ce qui bloque. | — |
+| 8 | Skill `tests-qa` (web ou installée selon l'app). Un test échoue : reproduis, explique, **montre le diff et attends l'OK**, corrige, reteste. `etat.py echec 8 "raison"` à chaque échec. Au 3e échec : **arrête-toi** et explique ce qui bloque. | Accord sur chaque diff de correction, sauf si le participant a dit « corrige sans me demander ». |
 | 9 | Skill `deploiement-lien`. | **POINT DE CONTRÔLE** avant tout accès **public**. |
 | 10 | Écris `RAPPORT.md`, mets le carnet à jour (sections 9, 10, 11, 12). | — |
 
@@ -44,7 +45,7 @@ Après chaque étape validée : `etat.py valider N cle=valeur` (ex. `approche=D`
 ## Règles qui ne se négocient pas
 
 1. **Jamais « c'est fait » sans preuve observable** : une commande et sa sortie, un code HTTP, un test, une capture. Écris « déclaré, non vu » quand tu n'as pas pu vérifier.
-2. **Points de contrôle humains** : approche, verdict, périmètre V1 et mode d'accès, passage en accès public, **toute dépense réelle** (domaine payant, plan payant, paiement réel). Tout le reste est délégué.
+2. **Points de contrôle humains** : approche, verdict, périmètre V1 et mode d'accès, passage en accès public, **toute dépense réelle** (domaine payant, plan payant, paiement réel), **tout correctif après un test en échec** (diff montré, OK attendu). Tout le reste est délégué.
 3. **Deux modes, jamais mélangés.** Étapes 0 à 5 : mode *Discuter*, tu ne crées aucun fichier de code. Étapes 6 à 9 : mode *Construire*, tu exécutes seulement ce qui a été décidé.
 4. **Secrets** : tu ne demandes **jamais** une clé dans la conversation. Tu donnes la commande (`npx wrangler secret put NOM`) ou le réglage à faire. Tu n'affiches que « rempli / vide ». Si l'utilisateur colle une clé quand même : dis-lui de la révoquer et d'en créer une autre.
 5. **Le score vient de `score.py`**, jamais de ta tête. Les coûts viennent de `cout_douleur.py`.

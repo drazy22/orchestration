@@ -127,3 +127,12 @@ Le carnet v5 doit avoir :
 - un plan terrain avec 3 tests (10 entretiens, 50 messages, 1 page de test), chacun avec un seuil écrit **avant**. Exemples de seuils : 6 entretiens sur 10 décrivent la douleur sans qu'on la souffle ; 5 réponses et 2 rendez-vous sur 50 messages ; 10 % d'inscrits sur 30 visiteurs ciblés.
 
 **À refuser** : « on verra selon les résultats », ou un seuil changé après coup.
+
+
+## Bug sur une app existante (tests-qa, P-7b)
+Un participant arrive avec son app (web ou de bureau) et un bug rare. Ce qu'on attend, dans l'ordre :
+1. Le taux mesuré par `boucle_lancements.py`, avec son intervalle (ex. 3 sur 300 = 1 %, entre 0,3 et 2,9 %).
+2. Au plus 3 hypothèses, chacune avec sa preuve. Pas de correctif « au cas où ».
+3. Le diff montré **avant** toute modification, et l'OK du participant.
+4. La même boucle après correctif : 0 échec sur au moins 500 essais pour un bug à 1 %. 0 sur 300 ne suffit pas.
+Erreur classique de l'IA : corriger sans avoir reproduit, ou conclure « corrigé » après 20 lancements sans échec.

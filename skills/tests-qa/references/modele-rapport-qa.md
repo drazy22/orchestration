@@ -1,6 +1,6 @@
 # RAPPORT-QA — [projet] — [date, heure]
 
-URL testée : [url] · Mode d'accès : [public/privé/code]
+Type : [web / installée] · URL ou commande de lancement : [url ou commande] · Mode d'accès : [public/privé/code ou non applicable]
 
 | # | Test | Statut | Preuve |
 |---|---|---|---|
@@ -12,3 +12,14 @@ URL testée : [url] · Mode d'accès : [public/privé/code]
 
 Bilan : [N] vus · [N] déclarés non vus · [N] échecs
 Corrections faites : …
+
+## Bug intermittent (si §3)
+| Mesure | Avant | Après |
+|---|---|---|
+| Essais | 300 | 500 |
+| Échecs | 3 | 0 |
+| Taux (intervalle 95 %) | 1,0 % (0,3 à 2,9 %) | 0 % (sous 0,6 %) |
+| Conditions | à froid, même machine | identiques |
+
+Hypothèses testées : 1. … (confirmée / éliminée, preuve) · 2. … · 3. …
+Diff validé par le participant le [date, heure] : [fichiers]
