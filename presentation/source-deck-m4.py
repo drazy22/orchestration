@@ -55,16 +55,16 @@ D.slide('score','Le verdict','Ex. 4 · moment wow n°1','Le modèle propose. <em
  'Deux idées de volontaires à l’écran, dont une qui prend STOP (sinon piège « créativité » : 55, STOP éliminatoire douleur 3). Montrer le tableau proposé / retenu. Un participant insiste sans fait nouveau : le score ne bouge pas. Il apporte un avis daté avec lien : le plafond saute.')
 
 D.div('b2','Bloc 2','Le prompt<br>qui <em>grandit</em>.','On délègue quand le carnet est complet.','v3','PROMPT','1:20 → 1:50','Pendant la pause, l’orchestrateur a tourné en fond sur l’exemple B. Montrer le lien privé qui s’ouvre et l’email non autorisé refusé.')
+D.slide('demob','Démo exemple B','Lien privé','Une app interne, <em>fermée</em> à tout le monde sauf l’équipe.',
+ flow([N('📓','Carnet B','solution interne','c2'),N('🎼','Orchestrateur','en fond, pendant la pause','c3'),N('🔐','Accès privé','par email','c1'),N('✅','Email autorisé','ça s’ouvre','c5'),N('⛔','Email inconnu','refusé','c6',True)]),'blue',
+ 'Si le déploiement n’a pas pu se faire, montrer la version locale et le rapport. Ne jamais dire « c’est en ligne » sans l’avoir ouvert devant eux.')
+
 D.slide('v1v3','v1 → v2 → v3','Ex. 5','Plus le carnet est plein, <em>moins</em> tu écris.',
  cards([('v1','« Fais-moi une app »','Une ligne. Le modèle invente tout : public, fonctions, accès. Résultat au hasard.','t-red'),
         ('v2','+ le contexte','Qui, quelle douleur, quelles 5 fonctions. Mieux, mais tu restes le chef de chantier.','t-amber'),
         ('v3','Une ligne + le carnet','« Lance l’orchestrateur sur mon carnet. » Il pose les questions qui manquent et s’arrête aux décisions.','t-pink')])+
  meta('🧑‍🍳','On ne donne pas « fais à manger » au chef. On lui donne le menu, les allergies et le nombre de couverts.'),'lav',
  'Prompts v1, v2, v3 dans prompts-a-copier.md. La règle à retenir : on délègue le code seulement quand le projet, la fonctionnalité et la demande sont cernés dans le carnet.')
-D.slide('demob','Démo exemple B','Lien privé','Une app interne, <em>fermée</em> à tout le monde sauf l’équipe.',
- flow([N('📓','Carnet B','solution interne','c2'),N('🎼','Orchestrateur','en fond, pendant la pause','c3'),N('🔐','Accès privé','par email','c1'),N('✅','Email autorisé','ça s’ouvre','c5'),N('⛔','Email inconnu','refusé','c6',True)]),'blue',
- 'Si le déploiement n’a pas pu se faire, montrer la version locale et le rapport. Ne jamais dire « c’est en ligne » sans l’avoir ouvert devant eux.')
-
 D.div('b3','Bloc 3','L’orchestrateur<br>fait le <em>job</em>.','Une ligne, un carnet, un lien.','10','ÉTAPES','5 points de contrôle','Ex. 6 avec P-6. Moment wow n°2 : exemple D de bout en bout.')
 D.slide('machine','La machine à étapes','orchestrateur-produit','Il enchaîne. <em>Tu valides</em> aux moments clés.',
  table(['Étape','Ce qu’il fait','Toi'],[
