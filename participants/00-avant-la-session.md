@@ -38,6 +38,10 @@ Le plugin est enregistré sur ton compte : il est aussi disponible dans Cowork e
 
 puis `/reload-plugins`. Pas de clé SSH GitHub sur ta machine et l'installation échoue ? Relance Claude Code avec `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
 
+**Mettre à jour le pack** (quand Gazzy annonce une correction) :
+- Claude web ou appli : **Personnaliser > Plugins > Ajouter > Gérer les marketplaces**, menu de `growthist-formation` > **Rechercher des mises à jour** (*Check for updates*). Tu peux aussi activer **Synchroniser automatiquement**.
+- Claude Code : `claude plugin marketplace update growthist-formation` puis `claude plugin update formation-orchestrateur@growthist-formation`, puis relance la session (ou `/reload-plugins`).
+
 **Plan B (si l'ajout par adresse est refusé)** : télécharge **pack-complet.zip** sur la page que Gazzy t'a envoyée, puis **Personnaliser > Plugins > Ajouter > Importer un plugin**. N'installe pas les deux : tu aurais chaque skill en double.
 
 Les menus de Claude changent souvent. Si un intitulé diffère, cherche « Plugins » ou « Marketplace » dans les réglages.
