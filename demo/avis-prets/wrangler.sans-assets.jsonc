@@ -1,0 +1,36 @@
+// Variante SANS Workers Assets (page embarquée). Usage : npx wrangler deploy -c wrangler.sans-assets.jsonc
+// Mêmes D1/KV/secrets que wrangler.jsonc.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "avis-prets",
+  "main": "src/sans_assets.js",
+  "compatibility_date": "2026-12-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "avis-prets",
+      "database_id": "2c35955f-cfce-4775-8fa8-e1195562f7ca",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APPROCHE": "D",
+    "MODE_ACCES": "code",
+    "QUOTA_IA_JOUR": "20",
+    "MODELE_IA": "claude-sonnet-5-5",
+    "MODELE_SECOURS": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "313841567f564ff694a94e4a62b22a0c"
+    }
+  ]
+}

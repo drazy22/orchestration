@@ -17,11 +17,13 @@ const CONSIGNE = "Tu rédiges une réponse courte, polie et personnelle à un av
 // Claude (clé API) si elle est remplie ; sinon Workers AI (binding AI), utile pour une démo sans compte API.
 async function brouillonIA(env, avis) {
   if (!env.ANTHROPIC_API_KEY && env.AI) {
-    const r = await env.AI.run(env.MODELE_SECOURS || "@cf/meta/llama-3.1-8b-instruct", {
+    const r = await env.AI.run(env.MODELE_SECOURS || "@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
       messages: [{ role: "system", content: CONSIGNE }, { role: "user", content: `Avis client :\n${avis}` }],
       max_tokens: 300,
     });
-    return String(r.response || "").trim();
+    // Selon le modèle : { response } (format Workers AI) ou { choices } (format OpenAI).
+    const texte = r?.response ?? r?.choices?.[0]?.message?.content ?? "";
+    return String(texte).trim();
   }
   const rep = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",

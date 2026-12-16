@@ -24,7 +24,7 @@ Arrête-toi à chaque point de contrôle et attends ma réponse.
 2. Le lien ouvert en navigation privée avec une adresse **non autorisée** → refus Cloudflare Access.
 3. Le même lien avec une adresse autorisée → l'app.
 
-**Plan B** : lien déployé la veille : `[à remplir ce soir]`.
+**Plan B** : https://conges-8.growthist.workers.dev (template B déployé le 16/12, base ok). **Cloudflare Access n'est PAS encore réglé** : aujourd'hui le lien renvoie 403 à tout le monde (le Worker refuse sans jeton, c'est voulu). Pour la vraie démo : Zero Trust > Access > application self-hosted sur `conges-8.growthist.workers.dev`, puis remplir `ACCESS_EQUIPE` et `ACCESS_AUD` et redéployer.
 **Si Access n'est pas encore réglé** : montre `curl -s -o /dev/null -w '%{http_code}' <lien>/api/moi` → **403** (le Worker refuse sans jeton).
 
 ---
@@ -49,7 +49,11 @@ Utilise le skill orchestrateur-produit sur ce carnet. Intention : tester la bêt
 
 **Correction en direct (bloc 4)** : prompt P-7 avec « le bouton Copier ne marche pas sur iPhone » ou « je veux 15 propositions par jour au lieu de 20 ». Il corrige une chose, reteste, met à jour le rapport.
 
-**Plan B** : lien déployé la veille : `[à remplir ce soir]`. Code de démo : à garder hors du projet (message privé à toi-même).
+**Plan B** : https://avis-prets.growthist.workers.dev (déployé le 16/12/2026, vérifié : `/health` ok, sans code → page de code, mauvais code → 401, bon code → app, génération réelle Workers AI puis Valider). Code de démo : donné à Gazzy en privé, jamais dans le projet. Santé : https://avis-prets.growthist.workers.dev/health
+
+> IA du plan B : **Workers AI** (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`), pas Claude, car aucune clé API Anthropic n'est posée. Le dire si on te le demande. Pour passer sur Claude : `npx wrangler secret put ANTHROPIC_API_KEY -c wrangler.sans-assets.jsonc`.
+>
+> Attention : 5 mauvais codes depuis la même IP bloquent 15 min (429). En salle, tout le monde partage l'IP du Wi-Fi : ne pas faire essayer le code à la salle.
 
 **Pannes probables et parade**
 | Panne | Parade |
@@ -58,6 +62,13 @@ Utilise le skill orchestrateur-produit sur ce carnet. Intention : tester la bêt
 | « clé IA vide » | pas de clé API Anthropic : l'app bascule sur Workers AI si le binding `AI` est là ; sinon plan B |
 | Quota Claude atteint | « Il a sauvegardé. Je relance avec : reprends. » Puis plan B |
 | Build > 6 min | plan B, et laisse tourner en fond |
+| `wrangler deploy` → `401 Unauthorized` sur `/workers/assets/upload` | environnement cloud avec network secret : le proxy remplace le jeton d'envoi des assets. Déployer la variante sans assets : `npx wrangler deploy -c wrangler.sans-assets.jsonc` (page embarquée dans le Worker) |
+| « model … was deprecated » (5028) | le modèle Workers AI a été retiré : changer `MODELE_SECOURS` dans wrangler.jsonc (liste : catalogue Workers AI) |
+
+---
+
+## Lien public de secours (exemple C, « Rappel RDV »)
+https://rappel-rdv.growthist.workers.dev : squelette public + tâche planifiée à 7 h UTC. `/health` ok. Sert à montrer une app publique en ligne et `dernier_passage_planifie` (rempli après le premier passage de 7 h UTC).
 
 ---
 
